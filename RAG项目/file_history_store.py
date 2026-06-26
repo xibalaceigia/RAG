@@ -1,4 +1,5 @@
 import os,json
+import config_data as config
 from typing import Sequence
 from langchain_core.messages import BaseMessage, message_to_dict,messages_from_dict
 #message_to_dict() 将单个消息对象(BaseMessage实例)转换为单个字典
@@ -18,7 +19,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 
 
 def get_history(session_id):
-    return FileChatMessageHistory(session_id,'./chat_history')
+    return FileChatMessageHistory(session_id,config.chat_history_dir)
 """
 ✅ 你只需提供“怎么存、怎么读”的实现（实现 BaseChatMessageHistory 接口）
 ✅ 剩下的“什么时候读、什么时候写、拼什么消息、转什么格式”全部由框架自动接管

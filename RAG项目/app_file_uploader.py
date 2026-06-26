@@ -2,8 +2,13 @@
 基于streamlit实现网络上传服务
 """
 import streamlit as st
+from knowledge_data import KnowledgeBaseServe
 
 st.title("知识库更新服务")
+
+#KnowledgeBaseServe 会连 Chroma、建 embedding，比较重，缓存到会话里避免每次重跑都重建
+if "knowledge" not in st.session_state:
+    st.session_state["knowledge"] = KnowledgeBaseServe()
 
 uploader_file = st.file_uploader(
     "请上传TXT文件",
@@ -22,3 +27,8 @@ if uploader_file is not None:
 
     text = uploader_file.getvalue().decode("utf-8")
     st.write(text)
+
+    if st.button("存入知识库"):
+        with st.spinner("正在向量化并写入知识库..."):
+            result = st.session_state["knowledge"].upload_by_str(text, file_name)
+        st.success(result)

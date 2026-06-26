@@ -1,8 +1,16 @@
-md5_path = "./md5.text"
+import os
+
+#以本文件所在目录为基准，避免依赖启动时的工作目录
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+md5_path = os.path.join(BASE_DIR, "md5.text")
 
 #Chroma
 collection_name = "RAG"
-persist_directory = "./chroma_db"
+persist_directory = os.path.join(BASE_DIR, "chroma_db")
+
+#聊天历史存储目录
+chat_history_dir = os.path.join(BASE_DIR, "chat_history")
 
 #spliter
 """当累积到第 950 字左右时（接近 chunk_size=1000），
@@ -20,7 +28,7 @@ separators = ["\n\n", "\n", "。", "，", "？", "！", "：", "；", "、", " "
 max_split_char_num = 1000#这是文本分割阈值
 
 
-similarity_threshold = 1#检索返回匹配的文档数量
+retriever_k = 4#检索返回匹配的文档数量（top-k）
 
 
 

@@ -17,12 +17,14 @@ def check_md5(md5_str:str):
     return False未处理过
     """
     if not os.path.exists(config.md5_path):
-        open(config.md5_path, 'w',encoding = 'utf-8').close()
+        with open(config.md5_path, 'w',encoding = 'utf-8'):
+            pass
         return False
     else:
-        for line in open(config.md5_path, 'r',encoding = 'utf-8').readlines():
-            if line.strip() == md5_str:#每一行末尾都会保留原始的换行符 \n,strip()会去掉两端的空白字符（包括换行符）
-                return True
+        with open(config.md5_path, 'r',encoding = 'utf-8') as f:
+            for line in f:
+                if line.strip() == md5_str:#每一行末尾都会保留原始的换行符 \n,strip()会去掉两端的空白字符（包括换行符）
+                    return True
         return False
 
 def save_md5(md5_str:str):
@@ -49,7 +51,7 @@ class KnowledgeBaseServe(object):
         os.makedirs(config.persist_directory, exist_ok=True)
         self.chroma = Chroma(
             collection_name = config.collection_name,#数据库表名字
-            embedding_function = DashScopeEmbeddings(model = "text-embedding-v4"),
+            embedding_function = DashScopeEmbeddings(model = config.embedding_model_name),
             persist_directory = config.persist_directory,#数据库路径
         )  #向量存储的实例，Chroma数据库对象
         self.splitter = RecursiveCharacterTextSplitter(

@@ -14,4 +14,4 @@ class Vector_Store_Service(object):
         )
         """retriver是Runnable的子类"""
     def get_retriver(self):#返回一个检索器对象，方便加入链
-        return self.vector_store.as_retriever(search_kwargs={"k": config.similarity_threshold})
+        return self.vector_store.as_retriever(search_kwargs={"k": config.retriever_k})
